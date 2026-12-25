@@ -1,0 +1,4 @@
+// Fichier Gradle du projet : on déclare juste le plugin Android
+plugins {
+    id 'com.android.application' version '9.5.1' apply false
+}

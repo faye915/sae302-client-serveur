@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tous les textes affichés à l'écran -->
+<resources>
+    <string name="app_name">SAE 302</string>
+    <string name="hint_email">Entrez un login</string>
+    <string name="hint_mdp">Mot de passe</string>
+    <string name="bouton_connexion">Se connecter</string>
+    <string name="lien_creer"> Créer un compte</string>
+
+    <!-- page 2 -->
+    <string name="hint_ami">Login de l\'ami</string>
+    <string name="titre_mes_amis">Mes amis (touche un ami pour lui écrire)</string>
+    <string name="titre_choisir_ami">Choisis un ami pour ouvrir la conversation</string>
+    <string name="titre_mes_groupes">Mes groupes (touche un groupe pour lui écrire)</string>
+    <string name="hint_membre">Login de l\'ami à ajouter</string>
+    <string name="hint_msg_groupe">Message pour le groupe</string>
+    <string name="liste_groupes_vide">Mes groupes (0)\nTu n\'es dans aucun groupe pour l\'instant.</string>
+    <string name="liste_amis_vide">Mes amis : chargement…</string>
+    <string name="titre_anonyme">Anonyme</string>
+    <string name="hint_code">Code secret (le même que ton correspondant)</string>
+    <string name="b_associer">Associer</string>
+    <string name="hint_anonyme">Message anonyme</string>
+    <string name="info_anonyme">Tapez tous les deux le même code (60 s maximum entre les deux), puis écrivez-vous. Chaque message est lu une seule fois.</string>
+    <string name="hint_groupe">Nom du groupe</string>
+    <string name="hint_sujet">Sujet</string>
+    <string name="hint_corps">Votre message</string>
+    <string name="titre_amis">Amis</string>
+    <string name="titre_messages">Messages</string>
+    <string name="titre_groupes">Groupes</string>
+    <string name="titre_reponse">Réponse du serveur</string>
+    <string name="b_amis">Mes amis</string>
+    <string name="b_demander">Demander</string>
+    <string name="b_accepter">Accepter</string>
+    <string name="b_refuser">Refuser</string>
+    <string name="b_envoyer">Envoyer</string>
+    <string name="b_lire">Lire</string>
+    <string name="b_creer_groupe">Créer</string>
+    <string name="b_ajout_membre">Ajouter l\'ami</string>
+    <string name="b_msg_groupe">Écrire au groupe</string>
+    <string name="b_deconnexion">Se déconnecter</string>
+</resources>

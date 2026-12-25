@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PAGE DE CONNEXION : tout est empilé verticalement et centré -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="@color/creme">
+
+
+    <!-- nom de l'appli -->
+
+    <!-- 1) champ email -->
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="28dp"
+        android:text="@string/app_name"
+        android:textColor="@color/brun"
+        android:textSize="34sp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/editEmail"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="@drawable/champ"
+        android:hint="@string/hint_email"
+        android:inputType="textEmailAddress"
+        android:autofillHints="emailAddress"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp" />
+
+    <!-- 2) champ mot de passe (caractères cachés) -->
+    <EditText
+        android:id="@+id/editMdp"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/champ"
+        android:hint="@string/hint_mdp"
+        android:inputType="textPassword"
+        android:autofillHints="password"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp" />
+
+    <!-- bouton de connexion -->
+    <Button
+        android:id="@+id/boutonConnexion"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="20dp"
+        android:backgroundTint="@color/miel"
+        android:text="@string/bouton_connexion"
+        android:textAllCaps="false"
+        android:textColor="@color/brun"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <!-- message pour l'utilisateur (erreur, "Envoi...", "Connecté !") -->
+    <TextView
+        android:id="@+id/textInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textColor="@color/rouge" />
+
+    <!-- 3) lien "Créer un compte" en bas -->
+    <TextView
+        android:id="@+id/lienCreer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:padding="6dp"
+        android:text="@string/lien_creer"
+        android:textColor="@color/brun_clair"
+        android:textStyle="bold" />
+
+</LinearLayout>

@@ -1,0 +1,8 @@
+# Fichiers fabriques automatiquement
+classes/
+*.class
+build/
+.gradle/
+.idea/
+local.properties
+*.iml

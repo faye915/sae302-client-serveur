@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fond des champs de saisie : rectangle blanc, coins arrondis, bord couleur miel -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/blanc" />
+    <corners android:radius="14dp" />
+    <stroke android:width="2dp" android:color="@color/miel_clair" />
+</shape>

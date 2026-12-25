@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Les couleurs de l'appli "Ruche" (thème miel) -->
+<resources>
+    <color name="creme">#FFF6E0</color>      <!-- fond -->
+    <color name="miel">#A29E9E</color>       <!-- bouton, logo -->
+    <color name="miel_clair">#F2F2F2</color> <!-- bord des champs -->
+    <color name="brun">#3B2A20</color>       <!-- textes -->
+    <color name="brun_clair">#6D4C41</color> <!-- lien -->
+    <color name="rouge">#C62828</color>      <!-- messages d'erreur -->
+    <color name="blanc">#FFFFFF</color>
+</resources>

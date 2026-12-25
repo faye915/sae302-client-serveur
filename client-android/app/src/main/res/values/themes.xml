@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thème de l'appli : Material 3 clair, sans barre de titre en haut -->
+<resources>
+    <style name="Theme.Ruche" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/miel</item>
+        <item name="android:statusBarColor">@color/creme</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

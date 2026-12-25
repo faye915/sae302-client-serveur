@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PAGE 2 : même style que la page 1 (fond crème, champs blancs, boutons gris).
+     En haut : SAE 302 puis 4 onglets (Amis | Messages | Groupes | Anonyme),
+     chacun avec une pastille rouge cachée (= notification).
+     En dessous : UNE seule section visible à la fois.
+     La 5e section, "conversation", s'ouvre quand on touche un ami.
+     Il n'y a plus de zone "réponse du serveur" : les erreurs sortent dans une pop-up. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/defilement"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/creme">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- titre de l'appli, comme sur la page 1 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="@string/app_name"
+            android:textColor="@color/brun"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+
+        <!-- "Bonjour email" (rempli dans le code Java) -->
+        <TextView
+            android:id="@+id/textBonjour"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="12dp"
+            android:textColor="@color/brun_clair" />
+
+        <!-- ===== LES 4 ONGLETS =====
+             Chaque onglet = un FrameLayout (on peut empiler des vues dedans) :
+             le bouton, et par-dessus, en haut à droite, la pastille rouge (cachée au départ).
+             elevation = la pastille passe au-dessus du bouton. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_margin="2dp">
+                <Button
+                    android:id="@+id/ongletAmis"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="0dp"
+                    android:minWidth="0dp"
+                    android:maxLines="1"
+                    android:textSize="13sp"
+                    android:text="@string/titre_amis"
+                    android:textAllCaps="false"
+                    android:textStyle="bold" />
+                <View
+                    android:id="@+id/pastilleAmis"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:background="@drawable/pastille"
+                    android:elevation="10dp"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_margin="2dp">
+                <Button
+                    android:id="@+id/ongletMessages"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="0dp"
+                    android:minWidth="0dp"
+                    android:maxLines="1"
+                    android:textSize="13sp"
+                    android:text="@string/titre_messages"
+                    android:textAllCaps="false"
+                    android:textStyle="bold" />
+                <View
+                    android:id="@+id/pastilleMessages"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:background="@drawable/pastille"
+                    android:elevation="10dp"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_margin="2dp">
+                <Button
+                    android:id="@+id/ongletGroupes"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="0dp"
+                    android:minWidth="0dp"
+                    android:maxLines="1"
+                    android:textSize="13sp"
+                    android:text="@string/titre_groupes"
+                    android:textAllCaps="false"
+                    android:textStyle="bold" />
+                <View
+                    android:id="@+id/pastilleGroupes"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:background="@drawable/pastille"
+                    android:elevation="10dp"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:layout_margin="2dp">
+                <Button
+                    android:id="@+id/ongletAnonyme"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="0dp"
+                    android:minWidth="0dp"
+                    android:maxLines="1"
+                    android:textSize="13sp"
+                    android:text="@string/titre_anonyme"
+                    android:textAllCaps="false"
+                    android:textStyle="bold" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- ===== SECTION AMIS ===== -->
+        <LinearLayout
+            android:id="@+id/sectionAmis"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/titre_mes_amis"
+                android:textColor="@color/brun_clair"
+                android:textStyle="bold" />
+
+            <!-- la liste de mes amis : une ligne cliquable par ami (ajoutée dans le Java) -->
+            <LinearLayout
+                android:id="@+id/listeAmis"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <EditText
+                android:id="@+id/editAmi"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/champ"
+                android:hint="@string/hint_ami"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:inputType="textEmailAddress" />
+
+            <Button
+                android:id="@+id/bDemander"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_margin="4dp"
+                android:backgroundTint="@color/miel"
+                android:text="@string/b_demander"
+                android:textAllCaps="false"
+                android:textColor="@color/brun"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/bAccepter"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:backgroundTint="@color/miel"
+                    android:text="@string/b_accepter"
+                    android:textAllCaps="false"
+                    android:textColor="@color/brun"
+                    android:textStyle="bold" />
+                <Button
+                    android:id="@+id/bRefuser"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:backgroundTint="@color/miel"
+                    android:text="@string/b_refuser"
+                    android:textAllCaps="false"
+                    android:textColor="@color/brun"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== SECTION MESSAGES ===== : la liste des amis, on en touche un pour discuter -->
+        <LinearLayout
+            android:id="@+id/sectionMessages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/titre_choisir_ami"
+                android:textColor="@color/brun_clair"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/listeAmisMessages"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <!-- ===== SECTION CONVERSATION ===== (ouverte en touchant un ami)
+             en haut le nom de l'ami, puis les bulles (lui à gauche, moi à droite),
+             puis le champ pour écrire et le bouton Envoyer -->
+        <LinearLayout
+            android:id="@+id/sectionConversation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/textNomAmi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/champ"
+                android:padding="14dp"
+                android:textColor="@color/brun"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!-- les bulles de la conversation (ajoutées dans le Java) -->
+            <LinearLayout
+                android:id="@+id/bulles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="200dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <EditText
+                    android:id="@+id/editCorps"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/champ"
+                    android:hint="@string/hint_corps"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:inputType="text"
+                    android:maxLength="200" />
+                <Button
+                    android:id="@+id/bEnvoyer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="6dp"
+                    android:backgroundTint="@color/miel"
+                    android:text="@string/b_envoyer"
+                    android:textAllCaps="false"
+                    android:textColor="@color/brun"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== SECTION GROUPES ===== (cachée au départ) -->
+        <LinearLayout
+            android:id="@+id/sectionGroupes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/titre_mes_groupes"
+                android:textColor="@color/brun_clair"
+                android:textStyle="bold" />
+
+            <!-- la liste de mes groupes : une ligne cliquable par groupe (ajoutée dans le Java) -->
+            <LinearLayout
+                android:id="@+id/listeGroupes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <EditText
+                android:id="@+id/editGroupe"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/champ"
+                android:hint="@string/hint_groupe"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:inputType="text" />
+
+            <EditText
+                android:id="@+id/editMembre"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/champ"
+                android:hint="@string/hint_membre"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:inputType="textEmailAddress" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/bCreerGroupe"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:backgroundTint="@color/miel"
+                    android:text="@string/b_creer_groupe"
+                    android:textAllCaps="false"
+                    android:textColor="@color/brun"
+                    android:textStyle="bold" />
+                <Button
+                    android:id="@+id/bAjoutMembre"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:backgroundTint="@color/miel"
+                    android:text="@string/b_ajout_membre"
+                    android:textAllCaps="false"
+                    android:textColor="@color/brun"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ===== SECTION ANONYME ===== (cachée au départ)
+             2 personnes tapent le MÊME code (en moins de 60 s) -> elles peuvent s'écrire
+             sans être amies ; chaque message est lu une seule fois puis effacé -->
+        <LinearLayout
+            android:id="@+id/sectionAnonyme"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/editCode"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/champ"
+                android:hint="@string/hint_code"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:inputType="textPassword" />
+
+            <Button
+                android:id="@+id/bAssocier"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_margin="4dp"
+                android:backgroundTint="@color/miel"
+                android:text="@string/b_associer"
+                android:textAllCaps="false"
+                android:textColor="@color/brun"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/editAnonyme"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/champ"
+                android:hint="@string/hint_anonyme"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:inputType="text"
+                android:maxLength="100" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/bEnvoyerAnonyme"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:backgroundTint="@color/miel"
+                    android:text="@string/b_envoyer"
+                    android:textAllCaps="false"
+                    android:textColor="@color/brun"
+                    android:textStyle="bold" />
+                <Button
+                    android:id="@+id/bLireAnonyme"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_margin="4dp"
+                    android:backgroundTint="@color/miel"
+                    android:text="@string/b_lire"
+                    android:textAllCaps="false"
+                    android:textColor="@color/brun"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- résultat de la messagerie anonyme (en attente, associés, message lu...) -->
+            <TextView
+                android:id="@+id/textAnonyme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/champ"
+                android:padding="16dp"
+                android:text="@string/info_anonyme"
+                android:textColor="@color/brun" />
+        </LinearLayout>
+
+        <!-- déconnexion : simple lien en bas, comme "Créer un compte" -->
+        <TextView
+            android:id="@+id/bDeconnexion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:padding="6dp"
+            android:text="@string/b_deconnexion"
+            android:textColor="@color/rouge"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>
